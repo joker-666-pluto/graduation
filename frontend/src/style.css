@@ -1,0 +1,100 @@
+:root {
+  --brand-blue: #1d4ed8;
+  --brand-teal: #0f766e;
+  --brand-amber: #b45309;
+  --ink-title: #172554;
+  --ink-strong: #0f172a;
+  --ink-body: #334155;
+  --ink-muted: #64748b;
+  --surface-card: rgba(255, 255, 255, 0.84);
+  --surface-card-strong: rgba(255, 255, 255, 0.94);
+  --surface-input: rgba(255, 255, 255, 0.92);
+  --surface-soft: rgba(248, 250, 252, 0.92);
+  --surface-soft-alt: rgba(248, 250, 252, 0.72);
+  --surface-muted: rgba(226, 232, 240, 0.8);
+  --surface-accent: linear-gradient(180deg, rgba(255, 247, 237, 0.96), rgba(255, 255, 255, 0.92));
+  --surface-accent-alt: linear-gradient(135deg, rgba(239, 246, 255, 0.88), rgba(255, 251, 235, 0.72));
+  --surface-success: linear-gradient(135deg, rgba(239, 246, 255, 0.88), rgba(240, 253, 244, 0.72));
+  --surface-partition: linear-gradient(180deg, rgba(239, 246, 255, 0.95), rgba(255, 255, 255, 0.95));
+  --radius-panel: 28px;
+  --shadow-soft: 0 18px 60px rgba(15, 23, 42, 0.08);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: var(--ink-strong);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(14, 165, 233, 0.16), transparent 24%),
+    radial-gradient(circle at 100% 0%, rgba(245, 158, 11, 0.18), transparent 28%),
+    radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.14), transparent 34%),
+    linear-gradient(160deg, #fefbf4 0%, #f7fbff 42%, #eefbf5 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root[data-theme='dark'] {
+  --ink-title: #e2e8f0;
+  --ink-strong: #f8fafc;
+  --ink-body: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --surface-card: rgba(15, 23, 42, 0.78);
+  --surface-card-strong: rgba(15, 23, 42, 0.92);
+  --surface-input: rgba(15, 23, 42, 0.92);
+  --surface-soft: rgba(30, 41, 59, 0.9);
+  --surface-soft-alt: rgba(30, 41, 59, 0.72);
+  --surface-muted: rgba(51, 65, 85, 0.86);
+  --surface-accent: linear-gradient(180deg, rgba(30, 41, 59, 0.94), rgba(15, 23, 42, 0.9));
+  --surface-accent-alt: linear-gradient(135deg, rgba(30, 41, 59, 0.9), rgba(51, 65, 85, 0.78));
+  --surface-success: linear-gradient(135deg, rgba(22, 78, 99, 0.44), rgba(20, 83, 45, 0.32));
+  --surface-partition: linear-gradient(180deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.9));
+  --shadow-soft: 0 18px 60px rgba(2, 6, 23, 0.34);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(14, 165, 233, 0.2), transparent 24%),
+    radial-gradient(circle at 100% 0%, rgba(245, 158, 11, 0.18), transparent 28%),
+    radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.16), transparent 34%),
+    linear-gradient(160deg, #0f172a 0%, #111827 42%, #07131f 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  color: var(--ink-strong);
+  background-attachment: fixed;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+a {
+  color: inherit;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+::selection {
+  color: white;
+  background: rgba(37, 99, 235, 0.85);
+}
