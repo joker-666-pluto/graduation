@@ -4,8 +4,8 @@
 
 ## 项目结构
 
-- `frontend/`：基于 Vue 3 和 Vite 的前端应用
-- `backend/`：使用 `uv` 管理环境与依赖的 FastAPI 后端应用
+- `frontend/`：基于 Vue 3 和 Vite 的前端应用（Vue Router 4 + Pinia 3 + ECharts 6 + Lucide Icons）
+- `backend/`：使用 `uv` 管理环境与依赖的 FastAPI 后端应用（TenSEAL CKKS 同态加密）
 
 ## 协作约定
 
@@ -20,6 +20,17 @@
 - 包管理器：`npm`
 - 入口文件：`frontend/src/main.js`
 - 根组件：`frontend/src/App.vue`
+- 路由：`frontend/src/router/index.js`（Vue Router 4，History 模式，3 条路由懒加载）
+- 状态管理：`frontend/src/stores/analysis.js`（Pinia 3，Composition API 风格）
+- 常量定义：`frontend/src/constants/analysis.js`
+- 工具函数：`frontend/src/lib/formatters.js`
+- 页面组件：`frontend/src/pages/`（OverviewPage、WorkspacePage、RecordsPage）
+- 通用组件：`frontend/src/components/`（13 个可复用组件）
+- 图表：ECharts 6（按需引入 Bar / Line / Pie + Grid / Tooltip / Legend）
+- 图标：Lucide Icons（Vue 版）
+- 主题：CSS 变量实现亮/暗双主题，通过 `data-theme` 属性切换
+- HTTP 请求：原生 `fetch`，统一封装在 Store 的 `apiRequest` 方法中
+- 开发代理：`vite.config.js` 将 `/module1` 和 `/health` 代理到 `http://127.0.0.1:8000`
 - 本地开发：
 
 ```bash
@@ -31,7 +42,13 @@ npm run dev
 ## 后端说明
 
 - 环境与依赖管理工具：`uv`
+- Python 版本：>=3.13, <3.14
 - 应用入口：`backend/app/main.py`
+- 路由层：`backend/app/api/`（dataset.py、analysis.py）
+- 数据模型：`backend/app/schemas/`（dataset.py、analysis.py）
+- 服务层：`backend/app/services/`（dataset_service、he_service、stats_service、correlation_service、regression_service、experiment_service）
+- 数据存储：`backend/data/`（数据集缓存、SQLite 实验数据库）
+- 测试：`backend/tests/`
 - 安装依赖：
 
 ```bash
@@ -55,6 +72,6 @@ uv run uvicorn app.main:app --reload
 
 ## 建议优先扩展方向
 
-- 当前端页面逐渐增多后，可以在 `frontend/` 中引入 Vue Router 和 Pinia。
-- 当后端接口数量增加后，可以将 `backend/app/` 下的路由拆分为独立模块。
-- 在前后端真实联调前，建议先补一个统一的 API 配置层。
+- 当后端新增模块时，在 `backend/app/api/` 和 `backend/app/services/` 下添加对应模块，并在 `main.py` 中注册路由。
+- 当前 API 调用集中在 Pinia Store 的 `apiRequest` 方法中；如果接口规模继续增长，可考虑抽离为独立的 API 层（如 `frontend/src/api/`）。
+- 前端组件数量增加后，可将通用组件按功能分组（如表单类、图表类、布局类）。

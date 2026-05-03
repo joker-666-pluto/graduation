@@ -276,7 +276,7 @@ class DatasetService:
         return sanitized
 
     def _load_diabetes(self) -> pd.DataFrame:
-        bunch = load_diabetes(as_frame=True)
+        bunch = load_diabetes(as_frame=True, scaled=False)
         data_frame = bunch.frame.copy()
         data_frame.columns = self._sanitize_columns(list(data_frame.columns))
         data_frame.rename(columns={"target": "disease_progression"}, inplace=True)
