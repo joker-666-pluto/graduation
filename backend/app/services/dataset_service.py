@@ -6,7 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import pandas as pd
-from sklearn.datasets import load_breast_cancer, load_diabetes
+from sklearn.datasets import fetch_california_housing, load_breast_cancer, load_diabetes
 
 from app.schemas.dataset import DatasetInfoResponse, DatasetSummary, PartitionResponse, PartyPartition, PartitionStrategy
 
@@ -47,6 +47,20 @@ DATASET_REGISTRY = {
         description="scikit-learn 内置乳腺癌真实数据集，适合快速验证安全联合分析链路。",
         label_field="target",
         supported_tasks=("联合统计", "相关性分析", "逻辑回归前验证"),
+    ),
+    "california_housing": DatasetDefinition(
+        name="california_housing",
+        scenario="多区域联合房价预测",
+        description="scikit-learn 内置加州房价真实数据集，适合模拟多区域联邦学习回归预测。",
+        label_field="median_house_value",
+        supported_tasks=("联邦学习",),
+    ),
+    "bike_sharing": DatasetDefinition(
+        name="bike_sharing",
+        scenario="多城市联合出行量预测",
+        description="UCI Bike Sharing 真实数据集，适合模拟多城市联邦学习回归预测。",
+        label_field="cnt",
+        supported_tasks=("联邦学习",),
     ),
 }
 
@@ -128,6 +142,10 @@ class DatasetService:
             return self._load_adult_income()
         if dataset_name == "breast_cancer":
             return self._load_breast_cancer()
+        if dataset_name == "california_housing":
+            return self._load_california_housing()
+        if dataset_name == "bike_sharing":
+            return self._load_bike_sharing()
         raise KeyError(f"未找到数据集 {dataset_name}。")
 
     def partition_rows(
@@ -323,6 +341,30 @@ class DatasetService:
         )
         data_frame.drop(columns=["income_label_raw"], inplace=True)
         data_frame.fillna("unknown", inplace=True)
+        return data_frame
+
+    def _load_california_housing(self) -> pd.DataFrame:
+        data_home = str(DATASET_CACHE_DIR)
+        bunch = fetch_california_housing(as_frame=True, data_home=data_home)
+        data_frame = bunch.frame.copy()
+        data_frame.columns = self._sanitize_columns(list(data_frame.columns))
+        data_frame.rename(columns={"medhouseval": "median_house_value"}, inplace=True)
+        return data_frame
+
+    def _load_bike_sharing(self) -> pd.DataFrame:
+        csv_path = DATASET_CACHE_DIR / "hour.csv"
+        if not csv_path.exists():
+            raise FileNotFoundError(
+                "未找到 Bike Sharing 数据集缓存文件 backend/data/datasets/hour.csv。"
+            )
+        data_frame = pd.read_csv(csv_path)
+        feature_columns = [
+            "season", "yr", "mnth", "hr", "holiday", "weekday",
+            "workingday", "weathersit", "temp", "atemp", "hum", "windspeed",
+            "casual", "registered", "cnt",
+        ]
+        available = [col for col in feature_columns if col in data_frame.columns]
+        data_frame = data_frame[available].copy()
         return data_frame
 
 

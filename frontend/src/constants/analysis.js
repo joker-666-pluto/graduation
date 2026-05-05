@@ -14,6 +14,8 @@ export const datasetLabels = {
   diabetes: '糖尿病',
   adult_income: '成人收入',
   breast_cancer: '乳腺癌',
+  california_housing: '加州房价',
+  bike_sharing: '共享单车',
 }
 
 export const strategyLabels = {
@@ -84,6 +86,34 @@ export const fieldLabels = {
     worst_symmetry: '最差对称性',
     worst_fractal_dimension: '最差分形维数',
     target: '诊断标签',
+  },
+  california_housing: {
+    medinc: '收入中位数',
+    houseage: '房屋年龄中位数',
+    averooms: '平均房间数',
+    avebedrms: '平均卧室数',
+    population: '人口数',
+    aveoccup: '平均入住率',
+    latitude: '纬度',
+    longitude: '经度',
+    median_house_value: '房屋价值中位数',
+  },
+  bike_sharing: {
+    season: '季节',
+    yr: '年份',
+    mnth: '月份',
+    hr: '小时',
+    holiday: '是否假日',
+    weekday: '星期几',
+    workingday: '是否工作日',
+    weathersit: '天气状况',
+    temp: '标准化温度',
+    atemp: '标准化体感温度',
+    hum: '湿度',
+    windspeed: '风速',
+    casual: '临时用户数',
+    registered: '注册用户数',
+    cnt: '总租车数',
   },
 }
 

@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.analysis import router as analysis_router
 from app.api.dataset import router as dataset_router
+from app.api.federated import router as federated_router
 
 
 app = FastAPI(
@@ -32,3 +33,4 @@ async def health_check() -> dict[str, str]:
 
 app.include_router(dataset_router, prefix="/module1", tags=["模块1-数据集"])
 app.include_router(analysis_router, prefix="/module1", tags=["模块1-安全分析"])
+app.include_router(federated_router, prefix="/module2", tags=["模块2-联邦学习"])

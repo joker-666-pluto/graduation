@@ -1,23 +1,35 @@
 <script setup>
-import { MoonStar, History, LayoutDashboard, PlayCircle, SunMedium } from 'lucide-vue-next'
+import { History, LayoutDashboard, MoonStar, PlayCircle, SunMedium, Network, FlaskConical } from 'lucide-vue-next'
 import { onMounted, ref } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 import AppToast from './components/AppToast.vue'
 import { useAnalysisStore } from './stores/analysis'
+import { useFLStore } from './stores/fl'
 
 const route = useRoute()
 const analysisStore = useAnalysisStore()
+const flStore = useFLStore()
 const theme = ref('light')
 
-const navItems = [
+const module1NavItems = [
   { to: '/', label: '总览', description: '查看数据集、切分与加密链路', icon: LayoutDashboard },
   { to: '/workspace', label: '实验工作台', description: '配置任务并运行联合计算', icon: PlayCircle },
   { to: '/records', label: '实验记录', description: '筛选、回看和对比历史快照', icon: History },
 ]
 
+const module2NavItems = [
+  { to: '/fl', label: '总览', description: '查看联邦学习数据与训练链路', icon: LayoutDashboard },
+  { to: '/fl/workspace', label: '联邦训练', description: '配置 FedAvg 参数并启动训练', icon: Network },
+  { to: '/fl/records', label: '实验记录', description: '查看联邦学习实验快照', icon: FlaskConical },
+]
+
+function isModule2Route() {
+  return route.path.startsWith('/fl')
+}
+
 onMounted(async () => {
   initializeTheme()
-  await analysisStore.init()
+  await Promise.all([analysisStore.init(), flStore.init()])
 })
 
 function initializeTheme() {
@@ -42,23 +54,46 @@ function syncTheme() {
     <header class="topbar">
       <div class="brand-block">
         <p class="brand-kicker">毕业设计系统</p>
-        <strong>模块一联合计算前端</strong>
+        <strong>隐私保护联合计算与联邦学习</strong>
       </div>
       <div class="topbar-actions">
         <nav class="topnav">
-          <RouterLink
-            v-for="item in navItems"
-            :key="item.to"
-            :to="item.to"
-            class="nav-link"
-            :class="{ active: route.path === item.to }"
-          >
-            <component :is="item.icon" :size="18" class="nav-icon" />
-            <div>
-              <span>{{ item.label }}</span>
-              <small>{{ item.description }}</small>
+          <div class="nav-group">
+            <p class="nav-group-label">模块一 · 联合计算</p>
+            <div class="nav-group-items">
+              <RouterLink
+                v-for="item in module1NavItems"
+                :key="item.to"
+                :to="item.to"
+                class="nav-link"
+                :class="{ active: route.path === item.to }"
+              >
+                <component :is="item.icon" :size="18" class="nav-icon" />
+                <div>
+                  <span>{{ item.label }}</span>
+                  <small>{{ item.description }}</small>
+                </div>
+              </RouterLink>
             </div>
-          </RouterLink>
+          </div>
+          <div class="nav-group">
+            <p class="nav-group-label">模块二 · 联邦学习</p>
+            <div class="nav-group-items">
+              <RouterLink
+                v-for="item in module2NavItems"
+                :key="item.to"
+                :to="item.to"
+                class="nav-link"
+                :class="{ active: route.path === item.to }"
+              >
+                <component :is="item.icon" :size="18" class="nav-icon" />
+                <div>
+                  <span>{{ item.label }}</span>
+                  <small>{{ item.description }}</small>
+                </div>
+              </RouterLink>
+            </div>
+          </div>
         </nav>
         <button class="theme-toggle" type="button" @click="toggleTheme">
           <SunMedium v-if="theme === 'dark'" :size="18" />
@@ -73,7 +108,7 @@ function syncTheme() {
       </transition>
     </RouterView>
 
-    <AppToast :toasts="analysisStore.toasts" @dismiss="analysisStore.removeToast" />
+    <AppToast :toasts="[...analysisStore.toasts, ...flStore.toasts]" @dismiss="(id) => { analysisStore.removeToast(id); flStore.removeToast(id) }" />
   </div>
 </template>
 
@@ -116,16 +151,36 @@ function syncTheme() {
 }
 
 .topnav {
+  display: flex;
+  gap: 20px;
+}
+
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav-group-label {
+  margin: 0;
+  padding: 0 4px;
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.nav-group-items {
   display: grid;
-  grid-template-columns: repeat(3, minmax(180px, 220px));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 200px));
+  gap: 10px;
 }
 
 .nav-link {
   display: grid;
   grid-template-columns: 18px 1fr;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: 10px;
+  padding: 12px 14px;
   border: 1px solid rgba(148, 163, 184, 0.18);
   border-radius: 18px;
   color: var(--ink-body);
@@ -200,7 +255,12 @@ function syncTheme() {
 
   .topnav {
     width: 100%;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .nav-group-items {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   }
 }
 
@@ -209,7 +269,7 @@ function syncTheme() {
     padding: 18px;
   }
 
-  .topnav {
+  .nav-group-items {
     grid-template-columns: 1fr;
   }
 }

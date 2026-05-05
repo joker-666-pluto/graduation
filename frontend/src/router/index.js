@@ -18,6 +18,21 @@ const router = createRouter({
       name: 'records',
       component: () => import('../pages/RecordsPage.vue'),
     },
+    {
+      path: '/fl',
+      name: 'fl-overview',
+      component: () => import('../pages/FLOverviewPage.vue'),
+    },
+    {
+      path: '/fl/workspace',
+      name: 'fl-workspace',
+      component: () => import('../pages/FLWorkspacePage.vue'),
+    },
+    {
+      path: '/fl/records',
+      name: 'fl-records',
+      component: () => import('../pages/FLRecordsPage.vue'),
+    },
   ],
 })
 
